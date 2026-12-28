@@ -82,6 +82,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:35px}
 </div>
 </section>
 
+
+<section id="digest" class="section">
+<h2>Reference Intelligence</h2>
+<p class="sub">早慶逆転塾の公開記事を定期確認。早慶向けの情報と、筑波大学対策への応用を分けて表示します。</p>
+<div class="card">
+<div class="item"><strong>公式サイト更新チェック</strong><span class="tag">毎日自動更新</span></div>
+<p class="muted">公開日・更新日・記事概要・勉強への活かし方を表示します。早慶向けの入試情報を筑波大学の入試情報として扱いません。</p>
+<div id="digestStatus" class="muted">更新情報を読み込み中...</div>
+</div>
+<div id="digestList"></div>
+</section>
+
 <section id="tasks" class="section">
 <h2>Task Management</h2>
 <div class="card">
@@ -201,7 +213,24 @@ function render(){
 function toggleTask(i){data.tasks[i].done=!data.tasks[i].done;save();render();}
 function toggleReview(i){data.reviews[i].done=!data.reviews[i].done;save();render();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function safeUrl(u){try{const x=new URL(u);return x.protocol==='https:'&&x.hostname==='soukeigyakuten.jp'?x.href:'#';}catch(e){return '#';}}
+async function loadDigest(){
+ const status=$('digestStatus'), list=$('digestList');
+ if(!status||!list)return;
+ try{
+  const response=await fetch('./data/reference-digest.json?'+Date.now());
+  if(!response.ok)throw new Error('digest data unavailable');
+  const payload=await response.json();
+  const items=Array.isArray(payload.articles)?payload.articles:[];
+  status.textContent=payload.checked_at?'最終確認：'+payload.checked_at+' · '+items.length+'件':'初回自動取得待ち';
+  if(!items.length){list.innerHTML='<div class="card">記事データは初回の自動確認後に表示されます。</div>';return;}
+  list.innerHTML=items.map(a=>'<article class="card"><div class="item"><span class="tag">'+esc(a.category_label||'学習法')+'</span><span class="muted">公開 '+esc(a.published||'不明')+' · 更新 '+esc(a.modified||'不明')+'</span></div><h3>'+esc(a.title)+'</h3><p>'+esc(a.summary||'公式記事の本文を確認してください。')+'</p><h4>勉強への活かし方</h4><p>'+esc(a.study_application||'本文を確認し、現在の学習課題に合う方法を1つ試す。')+'</p><div class="item"><span class="muted">'+esc(a.exam_scope||'一般的な学習法')+'</span><a href="'+safeUrl(a.url)+'" target="_blank" rel="noopener">公式記事を読む ↗</a></div><p class="muted">'+esc(a.tsukuba_note||'筑波大学の入試情報とは別に確認してください。')+'</p></article>').join('');
+ }catch(e){status.textContent='更新情報を読み込めません。公開後に再読み込みしてください。';}
+}
+
 render();
+loadDigest();
 </script>
 </body>
 </html>
