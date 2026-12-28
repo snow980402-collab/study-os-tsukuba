@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先取り学習計画 | STUDY OS</title>
+<style>
+:root{--bg:#f3f2eb;--paper:#fffef9;--ink:#26352f;--muted:#7b857d;--green:#647d68;--line:#dedfd5;--navy:#263b46;--soft:#e9eee7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65}
+header{background:var(--navy);color:#fff;padding:23px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.logo{font:25px Georgia,serif;letter-spacing:2px}header small{color:#c7d2ca}
+main{max-width:1080px;margin:auto;padding:26px 18px}h1,h2,h3{font-family:Georgia,"Yu Mincho",serif;font-weight:normal}h1{font-size:clamp(26px,4vw,36px);margin:0 0 5px}h2{font-size:23px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
+.sub,.muted{color:var(--muted);font-size:13px}.topnav{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.topnav a,.btn{display:inline-block;border:1px solid var(--line);background:var(--paper);padding:9px 14px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer;font:inherit;font-size:14px}.topnav a.active,.primary{background:var(--green);border-color:var(--green);color:white}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.metric{font:30px Georgia,serif;margin:5px 0}.bar{height:9px;background:#e6e7df;border-radius:20px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:var(--green);width:0}
+.phase{border-left:3px solid var(--green);padding:2px 0 2px 14px;margin:15px 0}.phase strong{display:block}.monthgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.month{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff}.month b{font-family:Georgia,serif}.month ul{padding-left:18px;margin:6px 0;font-size:13px}
+.checkrow{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.checkrow:last-child{border:0}input[type=checkbox]{accent-color:var(--green);margin-top:5px;width:17px;height:17px;flex:0 0 auto}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;min-width:0}.day b{font-size:13px}.day label{display:block;font-size:12px;margin-top:7px}
+.note{background:#f0f2eb;border-radius:8px;padding:12px;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.monthgrid{grid-template-columns:1fr 1fr}.week{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.grid,.monthgrid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">STUDY OS</div><small>ACADEMIC LEARNING LAB</small></div><small>TSUKUBA · BIOLOGICAL RESOURCE SCIENCES</small></header>
+<main>
+<h1>Advance Learning Plan</h1><div class="sub">筑波大学 生物資源学類・農林生物学コースを目指す先取り学習計画</div>
+<nav class="topnav"><a href="index.html">Dashboard</a><a class="active" href="study-plan.html">Study Plan</a></nav>
+<div class="card"><h2>Mission｜高3の4月までに全範囲を履修</h2>
+<p>数学・物理・化学を高3の4月までに一通り学び終え、その後は入試演習と弱点補強に集中する。履修完了は「解説を読んだ」ではなく、基本問題を自力で解き、説明できる状態とする。</p>
+<div class="grid"><div><div class="muted">MATHEMATICS</div><div class="metric">数学</div><small>II・B・C学習中／数学III先取り</small></div><div><div class="muted">PHYSICS</div><div class="metric">物理</div><small>物理基礎から／力学を優先</small></div><div><div class="muted">CHEMISTRY</div><div class="metric">化学</div><small>化学基礎から／理論を優先</small></div></div></div>
+<div class="card"><h2>Annual Roadmap｜月別ロードマップ</h2><p class="muted">2027年1月〜12月の計画例。学校の授業進度や理解度に合わせて前後させる。</p>
+<div class="phase"><strong>Phase 01｜1〜3月：基礎の完成・先取り開始</strong>数学I・Aの穴を補いながらII・B・Cを固め、物理基礎・化学基礎を完成させる。</div>
+<div class="monthgrid">
+<div class="month"><b>01 JAN</b><ul><li>数学：I・A弱点、II・B・C既習範囲</li><li>物理：速度・加速度・力</li><li>化学：原子・電子配置・周期表</li></ul></div>
+<div class="month"><b>02 FEB</b><ul><li>数学：微積・数列・ベクトル等の復習</li><li>物理：運動方程式・仕事・エネルギー</li><li>化学：結合・mol・反応式</li></ul></div>
+<div class="month"><b>03 MAR</b><ul><li>数学：II・B・C標準例題、III導入</li><li>物理：熱・波の基礎</li><li>化学：濃度・酸塩基・酸化還元</li></ul></div></div>
+<div class="phase"><strong>Phase 02｜4〜6月：主要単元を進める</strong>数学IIIを進め、物理は力学、化学は理論化学を軸にする。</div>
+<div class="monthgrid">
+<div class="month"><b>04 APR</b><ul><li>数学：数学IIIの極限</li><li>物理：力学の総整理・運動量</li><li>化学：物質量・気体・溶液</li></ul></div>
+<div class="month"><b>05 MAY</b><ul><li>数学：数学IIIの微分</li><li>物理：円運動・単振動</li><li>化学：酸塩基・酸化還元</li></ul></div>
+<div class="month"><b>06 JUN</b><ul><li>数学：微分の応用・積分導入</li><li>物理：波動</li><li>化学：電池・電気分解・平衡</li></ul></div></div>
+<div class="phase"><strong>Phase 03｜7〜9月：全範囲の中核を履修</strong>数学IIIの積分、物理の電磁気、化学の無機・有機へ進む。</div>
+<div class="monthgrid">
+<div class="month"><b>07 JUL</b><ul><li>数学：数学IIIの積分</li><li>物理：電場・電位・直流回路</li><li>化学：無機化学・気体</li></ul></div>
+<div class="month"><b>08 AUG</b><ul><li>数学：IIIの標準例題、全範囲復習</li><li>物理：磁場・電磁誘導</li><li>化学：有機化学・官能基</li></ul></div>
+<div class="month"><b>09 SEP</b><ul><li>数学：弱点単元の補強</li><li>物理：熱・原子の基礎</li><li>化学：芳香族・高分子</li></ul></div></div>
+<div class="phase"><strong>Phase 04｜10〜12月：履修の仕上げと標準演習</strong>未習範囲を優先し、既習範囲は標準問題で定着を確認する。</div>
+<div class="monthgrid">
+<div class="month"><b>10 OCT</b><ul><li>数学：I・A・II・B・C総合演習</li><li>物理：力学・波動の標準問題</li><li>化学：理論化学の総合演習</li></ul></div>
+<div class="month"><b>11 NOV</b><ul><li>数学：IIIの標準問題</li><li>物理：電磁気・熱・原子</li><li>化学：無機・有機の整理</li></ul></div>
+<div class="month"><b>12 DEC</b><ul><li>数学：全範囲の未定着分野を確認</li><li>物理：全範囲の履修漏れを確認</li><li>化学：全範囲の履修漏れを確認</li></ul></div></div>
+<div class="note" style="margin-top:14px"><b>高2後半〜高3春の調整：</b>学校で未習の単元が残った場合は、その単元を最優先に置く。高3の4月までに全範囲の基礎理解と基本問題を終え、以降は志望校の最新の入試科目・配点に合わせて演習する。</div></div>
+<div class="card"><h2>Progress Laboratory｜単元進捗チェック</h2><p class="muted">チェック状態はこのブラウザに保存される。端末やブラウザが違う場合は共有されない。</p><div class="grid"><div><h3>数学</h3><div id="mathChecks"></div></div><div><h3>物理</h3><div id="physicsChecks"></div></div><div><h3>化学</h3><div id="chemChecks"></div></div></div><div class="bar"><span id="overallBar"></span></div><div class="muted" id="overallText">0 / 0 完了</div></div>
+<div class="card"><h2>Weekly Laboratory｜週間学習カレンダー</h2><p class="muted">曜日ごとの学習テーマを確認。実施した項目にチェックを入れよう。</p><div class="week" id="weekGrid"></div><div class="actions"><button class="btn" id="resetWeek">週間チェックをリセット</button></div></div>
+<div class="card"><h2>Study Protocol｜科目別の進め方</h2><div class="phase"><strong>数学｜青チャート</strong>例題を理解 → 解説を閉じて再現 → 間違いに印 → 3日後・1週間後に解き直す。</div><div class="phase"><strong>物理｜教科書・学校問題集</strong>現象を理解 → 図を描く → 使う法則を選ぶ → 基本問題を自力で解く。</div><div class="phase"><strong>化学｜教科書・学校問題集</strong>原理を理解 → 反応式を整理 → 計算演習 → 単位と途中式を確認する。</div><div class="phase"><strong>英語｜ターゲット1900・ポラリス1</strong>単語を継続し、英文法・英文解釈・長文読解を並行する。</div></div>
+</main><footer>STUDY OS · ACADEMIC LEARNING LAB</footer>
+<script>
+const groups={math:["数学I・Aの苦手単元を点検","数学IIの既習範囲を復習","数学B・Cの既習範囲を復習","数学IIIの極限を理解","数学IIIの微分を理解","数学IIIの積分を理解","数学全範囲の基本問題を解き直す"],physics:["物理基礎：運動と力","物理基礎：仕事・エネルギー・熱","物理：力学の基本問題","物理：波動の基本問題","物理：電磁気の基本問題","物理：原子分野の基本を確認"],chem:["化学基礎：原子・結合","化学基礎：mol・反応式","理論：濃度・反応量","理論：酸塩基・酸化還元","理論：平衡・電池","無機化学の基本事項","有機・高分子の基本事項"]};
+const week=[["月","数学：新しい例題","英語：単語・文法"],["火","物理：概念・基本問題","数学：解き直し"],["水","化学：概念・計算","英語：短い読解"],["木","数学：標準問題","物理：演習"],["金","化学：演習","英語：長文"],["土","数学：まとまった演習","物理・化学：演習"],["日","今週の間違い直し","国語・情報・地歴"]];
+const key="studyPlanChecksV1";let state=JSON.parse(localStorage.getItem(key)||"{}");function save(){localStorage.setItem(key,JSON.stringify(state));renderProgress()}
+function renderProgress(){let total=0,done=0;Object.keys(groups).forEach(g=>{let el=document.getElementById(g==="math"?"mathChecks":g==="physics"?"physicsChecks":"chemChecks");el.innerHTML=groups[g].map((t,i)=>{let k=g+"-"+i;total++;if(state[k])done++;return '<label class="checkrow"><input type="checkbox" data-key="'+k+'" '+(state[k]?"checked":"")+'><span>'+t+'</span></label>'}).join("")});document.querySelectorAll("[data-key]").forEach(c=>c.onchange=()=>{state[c.dataset.key]=c.checked;save()});document.getElementById("overallBar").style.width=(total?done/total*100:0)+"%";document.getElementById("overallText").textContent=done+" / "+total+" 単元チェック完了"}
+function renderWeek(){let el=document.getElementById("weekGrid");el.innerHTML=week.map((d,i)=>'<div class="day"><b>'+d[0]+'</b>'+d.slice(1).map((t,j)=>{let k="week-"+i+"-"+j;return '<label><input type="checkbox" data-week="'+k+'" '+(state[k]?"checked":"")+'> '+t+'</label>'}).join("")+'</div>').join("");document.querySelectorAll("[data-week]").forEach(c=>c.onchange=()=>{state[c.dataset.week]=c.checked;save()})}
+document.getElementById("resetWeek").onclick=()=>{Object.keys(state).filter(k=>k.startsWith("week-")).forEach(k=>delete state[k]);save();renderWeek()};renderProgress();renderWeek();
+</script>
+</body></html>
