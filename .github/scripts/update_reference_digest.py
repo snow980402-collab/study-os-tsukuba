@@ -52,6 +52,14 @@ for p in posts:
         "excerpt": excerpt[:420], "study_application": advice, "tsukuba_note": note
     })
 OUT.parent.mkdir(parents=True, exist_ok=True)
-payload = {"source":"https://soukeigyakuten.jp/", "checked_at":datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes"), "articles":articles}
+checked_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes")
+if OUT.exists():
+    try:
+        previous = json.loads(OUT.read_text(encoding="utf-8"))
+        if previous.get("articles") == articles:
+            checked_at = previous.get("checked_at", checked_at)
+    except (ValueError, OSError):
+        pass
+payload = {"source":"https://soukeigyakuten.jp/", "checked_at":checked_at, "articles":articles}
 OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Updated {len(articles)} article records")
